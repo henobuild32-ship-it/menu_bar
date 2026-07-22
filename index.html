@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu BarFlow RDC</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#0D47A1 0%,#1565C0 50%,#1B5E20 100%);min-height:100vh;padding:16px}
+    .c{max-width:480px;margin:0 auto}
+    .h{text-align:center;padding:36px 20px;background:rgba(255,255,255,.98);border-radius:24px;margin-bottom:16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+    .ico{font-size:60px;margin-bottom:12px}
+    .bn{font-size:32px;font-weight:900;color:#0D47A1;margin-bottom:8px;line-height:1.2}
+    .w{font-size:17px;color:#555;margin-bottom:12px}
+    .t{font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:3px}
+    .s{background:rgba(255,255,255,.98);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+    .sh{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #E3F2FD}
+    .si{font-size:26px}.st{font-size:20px;font-weight:700;color:#0D47A1}
+    .cb{display:inline-block;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);color:#1B5E20;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;margin:10px 0 6px;text-transform:uppercase;letter-spacing:1px}
+    .i{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #F5F5F5}
+    .i:last-child{border-bottom:none}
+    .in{font-size:16px;font-weight:600;color:#333}
+    .ip{font-size:19px;font-weight:800;color:#0D47A1;background:#E3F2FD;padding:4px 12px;border-radius:12px}
+    .e{text-align:center;padding:40px;color:#999;font-style:italic;font-size:15px}
+    .f{text-align:center;padding:24px;color:rgba(255,255,255,.9)}
+    .fb{font-size:14px;font-weight:700;margin-bottom:4px}
+    .fs{font-size:10px;color:rgba(255,255,255,.6);letter-spacing:2px}
+    .err{text-align:center;padding:60px 20px;color:#FFF;font-size:16px}
+  </style>
+</head>
+<body>
+  <div class="c" id="app"><div class="err">Chargement...</div></div>
+  <script>
+    try{
+      var p=new URLSearchParams(window.location.search);
+      var d=p.get('data');
+      if(d){
+        var o=JSON.parse(decodeURIComponent(d));
+        var B=o.bar||'Mon Restaurant';
+        var b=o.boissons||[];
+        var m=o.repas||[];
+        var h='<div class="h"><div class="ico">🍽️</div><div class="bn">'+B+'</div><div class="w">Bienvenue chez '+B+'</div><div class="t">Gérez. Vendez. Évoluez.</div></div>';
+        if(b.length){
+          h+='<div class="s"><div class="sh"><span class="si">🍺</span><span class="st">Boissons</span></div>';
+          var c={};
+          b.forEach(function(x){var k=x.categorie||'Autre';if(!c[k])c[k]=[];c[k].push(x)});
+          Object.keys(c).forEach(function(k){h+='<div class="cb">'+k+'</div>';c[k].forEach(function(i){h+='<div class="i"><span class="in">'+i.nom+'</span><span class="ip">'+i.prix.toLocaleString()+'</span></div>'})});
+          h+='</div>';
+        }
+        if(m.length){
+          h+='<div class="s"><div class="sh"><span class="si">🍽️</span><span class="st">Repas</span></div>';
+          m.forEach(function(i){h+='<div class="i"><span class="in">'+i.nom+'</span><span class="ip">'+i.prix.toLocaleString()+'</span></div>'});
+          h+='</div>';
+        }
+        if(!b.length&&!m.length)h+='<div class="s"><div class="e">📋 Menu en cours de préparation...</div></div>';
+        h+='<div class="f"><div class="fb">Créé par Henock Aduma</div><div class="fs">BARFLOW RDC</div></div>';
+        document.getElementById('app').innerHTML=h;
+      }else{
+        document.getElementById('app').innerHTML='<div class="err">Scannez un QR code valide</div>';
+      }
+    }catch(e){
+      document.getElementById('app').innerHTML='<div class="err">Erreur de chargement</div>';
+    }
+  </script>
+</body>
+</html>
